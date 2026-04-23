@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0d1117;
+    --bg-card: rgba(22, 27, 34, 0.8);
+    --bg-glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --accent-blue: #38BDF8;
+    --accent-green: #10B981;
+    --accent-gold: #F59E0B;
+    --accent-red: #EF4444;
+    --accent-yellow: #EAB308;
+    --text-primary: #E6EDF3;
+    --text-secondary: #8B949E;
+    --text-dim: #484F58;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    @apply border-[rgba(255,255,255,0.08)];
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.25);
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.9), rgba(13, 17, 23, 0.95));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(56, 189, 248, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(56, 189, 248, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .glass-btn {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(16, 185, 129, 0.1));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .glass-btn:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .glass-btn:active {
+    transform: scale(0.97);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #38BDF8 0%, #10B981 60%, #34D399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #F59E0B, #FBBF24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .role-btn {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px 32px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .role-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .role-btn:hover::before {
+    opacity: 1;
+  }
+
+  .role-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .role-btn-student:hover {
+    box-shadow: 0 12px 40px rgba(56, 189, 248, 0.15);
+  }
+
+  .role-btn-teacher:hover {
+    box-shadow: 0 12px 40px rgba(245, 158, 11, 0.15);
+  }
+
+  .role-btn-parent:hover {
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.15);
+  }
+
+  .seat-green { background-color: rgba(16, 185, 129, 0.35); border-color: rgba(16, 185, 129, 0.5); }
+  .seat-yellow { background-color: rgba(234, 179, 8, 0.35); border-color: rgba(234, 179, 8, 0.5); }
+  .seat-red { background-color: rgba(239, 68, 68, 0.4); border-color: rgba(239, 68, 68, 0.6); }
+
+  .seat-green:hover { background-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 12px rgba(16, 185, 129, 0.3); }
+  .seat-yellow:hover { background-color: rgba(234, 179, 8, 0.55); box-shadow: 0 0 12px rgba(234, 179, 8, 0.3); }
+  .seat-red:hover { background-color: rgba(239, 68, 68, 0.65); box-shadow: 0 0 16px rgba(239, 68, 68, 0.4); }
+
+  .emotion-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .emotion-btn:hover {
+    transform: scale(1.1);
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .emotion-btn.active {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+
+  .scene-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .scene-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(56, 189, 248, 0.2);
+  }
+
+  .scene-card.expanded {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.05);
+  }
+
+  .action-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .pill-confirm { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+  .pill-confirm:hover { background: rgba(16, 185, 129, 0.3); }
+
+  .pill-edit { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+  .pill-edit:hover { background: rgba(56, 189, 248, 0.3); }
+
+  .pill-reject { background: rgba(139, 148, 158, 0.1); color: #8B949E; }
+  .pill-reject:hover { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
